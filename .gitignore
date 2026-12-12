@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+generated/
+*.db
+*.db-journal
+# TypeScript generated files
+backend/dist/
+backend/src/*.js
+backend/src/*.js.map
+backend/src/*.d.ts
+backend/src/*.d.ts.map
+backend/tests/*.js
+backend/tests/*.js.map
+backend/tests/*.d.ts
+backend/tests/*.d.ts.map

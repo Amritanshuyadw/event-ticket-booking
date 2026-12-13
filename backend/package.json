@@ -8,12 +8,12 @@
     "effect": "3.22.1"
   },
   "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
-    "test": "vitest run",
-    "test:watch": "vitest"
-  },
+  "dev": "tsx watch src/server.ts",
+  "build": "tsc",
+  "start": "node dist/src/server.js",
+  "test": "cross-env DATABASE_URL=file:./test.db vitest run --maxWorkers=1",
+  "test:watch": "cross-env DATABASE_URL=file:./test.db vitest --maxWorkers=1"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",

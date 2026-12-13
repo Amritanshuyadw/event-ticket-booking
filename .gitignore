@@ -28,3 +28,8 @@ backend/src/**/*.js
 backend/src/**/*.js.map
 backend/src/**/*.d.ts
 backend/src/**/*.d.ts.map
+# Generated TypeScript configuration files
+backend/prisma7.config.js
+backend/prisma7.config.js.map
+backend/prisma7.config.d.ts
+backend/prisma7.config.d.ts.map

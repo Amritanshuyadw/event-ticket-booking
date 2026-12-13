@@ -16,3 +16,10 @@ backend/tests/*.js
 backend/tests/*.js.map
 backend/tests/*.d.ts
 backend/tests/*.d.ts.map
+*.db-wal
+*.db-shm
+
+.agents/
+.claude/
+.windsurf/
+skills-lock.json

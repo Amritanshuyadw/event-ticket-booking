@@ -6,6 +6,9 @@ import {
   authorize,
 } from "../middleware/auth.middleware.js";
 
+import { bookEvent } from "../controllers/bookings.controller.js";
+import { addSeatsToEvent } from "../controllers/events.controller.js";
+
 import {
   createEvent,
   getEvents,
@@ -22,7 +25,15 @@ router.get("/", getEvents);
 router.put("/:id", authenticate, authorize("ADMIN"), updateEvent);
 router.delete("/:id", authenticate, authorize("ADMIN"), deleteEvent);
 
+router.post("/:id/book", authenticate, bookEvent);
+
 // Admin-only routes
 router.post("/", authenticate, authorize("ADMIN"), createEvent);
+router.post(
+  "/:id/add-seats",
+  authenticate,
+  authorize("ADMIN"),
+  addSeatsToEvent
+);
 
 export default router;

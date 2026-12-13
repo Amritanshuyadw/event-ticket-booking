@@ -1,3 +1,4 @@
+import type { Request, Response } from "express";
 import type { RequestHandler } from "express";
 import { z } from "zod";
 
@@ -8,6 +9,8 @@ import {
   updateEvent as updateEventRecord,
   deleteEvent as deleteEventRecord,
 } from "../services/events.service.js";
+
+import { addSeats } from "../services/events.service.js";
 
 const createEventSchema = z.object({
   eventCode: z.string().trim().min(1).max(50),
@@ -237,3 +240,50 @@ export const deleteEvent: RequestHandler = async (req, res, next) => {
     next(error);
   }
 };
+
+const addSeatsSchema = z.object({
+  additionalSeats: z.number().int().positive(),
+});
+
+export async function addSeatsToEvent(req: Request, res: Response) {
+  const eventId = getEventId(req.params.id);
+
+  if (eventId === null) {
+    return res.status(400).json({
+      message: "Invalid event ID",
+    });
+  }
+
+  const parsed = addSeatsSchema.safeParse(req.body);
+
+  if (!parsed.success) {
+    return res.status(400).json({
+      message: "Invalid number of additional seats",
+      errors: parsed.error.flatten(),
+    });
+  }
+
+  try {
+    const event = await addSeats(
+      eventId,
+      parsed.data.additionalSeats
+    );
+
+    if (!event) {
+      return res.status(404).json({
+        message: "Event not found",
+      });
+    }
+
+    return res.status(200).json({
+      message: "Seats added successfully",
+      event,
+    });
+  } catch (error) {
+    console.error("Adding seats failed:", error);
+
+    return res.status(500).json({
+      message: "Failed to add seats",
+    });
+  }
+}

@@ -129,3 +129,21 @@ export async function deleteEvent(id: number) {
     where: { id },
   });
 }
+export async function addSeats(id: number, additionalSeats: number) {
+  const result = await prisma.event.updateMany({
+    where: { id },
+    data: {
+      seatsAvailable: {
+        increment: additionalSeats,
+      },
+    },
+  });
+
+  if (result.count === 0) {
+    return null;
+  }
+
+  return prisma.event.findUnique({
+    where: { id },
+  });
+}

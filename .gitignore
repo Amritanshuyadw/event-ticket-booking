@@ -23,3 +23,8 @@ backend/tests/*.d.ts.map
 .claude/
 .windsurf/
 skills-lock.json
+# Prevent compiled JavaScript inside TypeScript source
+backend/src/**/*.js
+backend/src/**/*.js.map
+backend/src/**/*.d.ts
+backend/src/**/*.d.ts.map

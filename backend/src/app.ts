@@ -3,11 +3,13 @@ import cors from "cors";
 
 import authRoutes from "./routes/auth.routes.js";
 import { errorHandler } from "./middleware/error.middleware.js";
+import eventRoutes from "./routes/events.routes.js";
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+
 
 // Health check
 app.get("/api/health", (req, res) => {
@@ -19,6 +21,7 @@ app.get("/api/health", (req, res) => {
 
 // Authentication routes
 app.use("/api/auth", authRoutes);
+app.use("/api/events", eventRoutes);
 
 // Central error handler
 app.use(errorHandler);
